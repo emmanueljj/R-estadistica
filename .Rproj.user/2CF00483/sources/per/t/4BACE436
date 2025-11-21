@@ -1,0 +1,26 @@
+{
+    "id": "4BACE436",
+    "path": "~/1er avance/functions/graficas.R",
+    "project_path": "functions/graficas.R",
+    "type": "r_source",
+    "hash": "3445008203",
+    "contents": "",
+    "dirty": false,
+    "created": 1761164374527.0,
+    "source_on_save": false,
+    "relative_order": 2,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "4,20",
+        "scrollLine": "0"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1761166114,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1761166114,
+    "read_only": false,
+    "read_only_alternatives": []
+}

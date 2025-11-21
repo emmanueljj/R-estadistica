@@ -1,0 +1,61 @@
+library("here")
+library("ggplot2")
+
+# función para crear un histograma de frecuencias
+crear_histograma <- function(datos_originales, titulo = "Histograma de Frecuencias") 
+  {
+  hist(datos_originales, 
+       main = titulo, 
+       xlab = "Clases", 
+       ylab = "Frecuencia Absoluta",
+       border = "black", 
+       col = "lightblue",
+       breaks = "Sturges" # Usa la regla de Sturges para las clases
+  )
+}
+
+# función para crear un gráfico de ojiva
+
+crear_ojiva <- function(tabla_frecuencias, titulo = "Gráfico de Ojiva (Frecuencias Acumuladas)") {
+    Li_inicial <- tabla_frecuencias$Limite_Inferior[1]
+    N_total <- max(tabla_frecuencias$Frecuencia_Acumulada)
+    
+    punto_inicio <- data.frame(
+        Limite_Superior = Li_inicial,
+        Frecuencia_Acumulada = 0
+    )
+    
+    datos_ojiva <- data.frame(
+        Limite_Superior = tabla_frecuencias$Limite_Superior,
+        Frecuencia_Acumulada = tabla_frecuencias$Frecuencia_Acumulada
+    )
+    
+    datos_completos_ojiva <- rbind(punto_inicio, datos_ojiva)
+    
+    # Crea el gráfico de Ojiva
+    grafico <- ggplot(datos_completos_ojiva, aes(x = Limite_Superior, y = Frecuencia_Acumulada)) +
+        # Dibuja la línea que conecta los puntos
+        geom_line(color = "blue", size = 1) +
+        # Añade puntos a cada límite superior (incluyendo el punto inicial en Li)
+        geom_point(color = "red", size = 2) + 
+        # Añade etiquetas y título
+        labs(
+            title = titulo,
+            x = "Límites Superiores de Clase",
+            y = "Frecuencia Acumulada (Fa)"
+        ) +
+        scale_y_continuous(limits = c(0, N_total), breaks = seq(0, N_total, by = max(1, round(N_total/5)))) +
+        theme_minimal()
+        
+    print(grafico)
+}
+
+
+    # name_folder <- "resultados"
+    # if(!dir.exists(here(name_folder))) {
+    #     dir.create(here(name_folder))
+    # }
+    # path_file <- file.path(name_folder, sprintf("grafica_%s.pdf", file_name))
+    # ggsave(filename = path_file, plot = ojiva, width = 16, height = 7, units = "in")
+
+
